@@ -12,7 +12,7 @@ from shapely import set_precision
 OUT = Path(__file__).parent
 P = dict(pitch=4.0, strap_w=5.0, core=2.0, tooth=1.2, side_clear=0.3, floor_gap=0.3,
          top_gap=0.4, wall=2.0, hook_id=18.0, hook_ring=4.5, stem_max=12.0,
-         strap_lengths=dict(S=100, M=200, L=300))
+         strap_lengths=dict(S=100, XMAKER=160, M=200, L=300))
 CLIP_W = P["strap_w"] + 2*P["side_clear"] + 2*P["wall"]
 CH_TOP = P["core"] + P["tooth"] + P["top_gap"]
 
@@ -80,7 +80,7 @@ if __name__ == "__main__":
         m.apply_translation([0,0,-m.bounds[0][2]])
         assert m.is_watertight and m.body_count == 1, n
         out = m.copy()
-        if n == "strap_L": out.apply_transform(trimesh.transformations.rotation_matrix(np.pi/4,[0,0,1]))
+        if n in ("strap_L", "strap_XMAKER"): out.apply_transform(trimesh.transformations.rotation_matrix(np.pi/4,[0,0,1]))
         out.export(OUT/f"{n}.stl")
         data[n] = dict(vertices=m.vertices.tolist(), faces=m.faces.tolist())
         print(n, "size", out.extents.round(1), "g(PETG)", round(m.volume*1.27e-3,1))
